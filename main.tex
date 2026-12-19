@@ -1,0 +1,57 @@
+
+\documentclass[journal]{IEEEtran}
+
+% =========================================================
+% PACKAGES
+% =========================================================
+\usepackage{cite}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{placeins}
+\usepackage[caption=false,font=footnotesize]{subfig}
+
+% All figures are stored in this directory.
+\graphicspath{{figures/}}
+
+% Float placement
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
+
+\begin{document}
+
+\title{Noise-Robust Fault Diagnosis in Rotating Machinery
+Using Kolmogorov--Arnold Networks}
+
+\author{Errnum Nishat%
+\thanks{E. Nishat is with the School of Electrical Engineering
+and Computer Science, National University of Sciences and
+Technology (NUST), Islamabad, Pakistan.}}
+
+\markboth{IEEE Transactions on Instrumentation and Measurement}
+{Nishat: Noise-Robust Fault Diagnosis Using KANs}
+
+\maketitle
+
+% =========================================================
+% RESULTS, ANALYSIS, AND DISCUSSION
+% =========================================================
+\input{results_discussion}
+
+% =========================================================
+% REFERENCES
+% =========================================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

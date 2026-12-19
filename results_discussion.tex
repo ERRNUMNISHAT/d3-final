@@ -1,0 +1,1129 @@
+% =========================================================
+% RESULTS AND DISCUSSION
+% =========================================================
+
+\section{Results and Discussion}
+\label{sec:results_discussion}
+
+This section evaluates the proposed Kolmogorov--Arnold
+Network (KAN) approach for rotating-machinery fault
+diagnosis using the Case Western Reserve University
+(CWRU) bearing dataset. The evaluation considers
+classification performance, repeatability across
+independent random seeds, computational cost, feature
+selection, and robustness to feature-level noise.
+
+The primary comparison uses Numerical KAN and two
+reproduced neural-network baselines: a multilayer
+perceptron (MLP) and a one-dimensional convolutional
+neural network (1D-CNN). Three independent random seeds
+(42, 123, and 2026) are used to assess variation in
+classification performance and computational cost.
+Weighted F1-score is used as the principal classification
+metric because it accounts for class representation
+while combining precision and recall.
+
+The noise-robustness experiment is reported separately
+from the primary three-seed comparison because it uses
+a distinct evaluation protocol. Its results are therefore
+not combined with the main classification scores.
+
+% =========================================================
+% 1. MAIN CLASSIFICATION RESULTS
+% =========================================================
+
+\subsection{Main Classification Results}
+\label{subsec:main_classification}
+
+Table~\ref{tab:main_performance} presents the mean
+weighted F1-score and standard deviation for Numerical
+KAN, MLP, and 1D-CNN across the three random seeds.
+
+\begin{table}[!th]
+\centering
+\caption{Three-seed weighted F1-score comparison on the
+CWRU benchmark. Values are percentages; standard
+deviations are expressed in percentage points (pp).
+Higher mean F1 and lower standard deviation are preferred.}
+\label{tab:main_performance}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} &
+\textbf{Mean F1 (\%)} &
+\textbf{Std. Dev. (pp)} \\
+\midrule
+Numerical KAN & \textbf{99.63} & \textbf{0.64} \\
+MLP           & 97.78 & 1.12 \\
+1D-CNN        & 98.15 & 1.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Numerical KAN achieved a mean weighted F1-score of
+99.63\%, exceeding the MLP by approximately 1.85
+percentage points and the 1D-CNN by approximately
+1.48 percentage points. Its standard deviation of
+0.64 percentage points was also lower than the
+corresponding values for the MLP and 1D-CNN.
+
+The individual Numerical KAN weighted F1-scores were
+100.00\%, 98.89\%, and 100.00\% for seeds 42, 123,
+and 2026, respectively. The MLP achieved a mean
+weighted F1-score of 97.78\%, while the 1D-CNN
+achieved 98.15\%. The 1D-CNN attained 100\% weighted
+F1 in one of the three runs, showing that the
+Numerical KAN did not outperform every baseline
+in every individual run. Its advantage is reflected
+in the aggregate mean and lower observed variability.
+
+These results indicate that Numerical KAN is a
+competitive architecture for the evaluated CWRU
+feature-classification task. However, the experiment
+contains three random seeds, and the observed
+differences are reported descriptively. They should
+not be interpreted as proof of statistical
+significance.
+
+The Symbolic KAN result is not included in the
+three-seed comparison table because the final
+held-out test outputs required to verify its
+three-seed aggregate have not been established
+alongside the numerical model and baseline results.
+Symbolic conversion is therefore not assigned an
+unverified mean or standard deviation in this
+comparison.
+
+\begin{figure}[!th]
+    \centering
+    \includegraphics[width=\columnwidth]
+    {three_seed_f1_comparison.png}
+    \caption{Mean weighted F1-scores of Numerical KAN,
+    MLP, and 1D-CNN on the CWRU benchmark across three
+    independent random seeds. Error bars represent
+    standard deviation across seeds.}
+    \label{fig:three_seed_f1}
+\end{figure}
+
+Figure~\ref{fig:three_seed_f1} provides a visual
+comparison of the mean performance and run-to-run
+variability. Numerical KAN combines the highest
+mean weighted F1-score with the smallest standard
+deviation among the three evaluated architectures.
+The relatively small variation suggests that its
+performance was consistent under the selected
+experimental configuration.
+
+% =========================================================
+% 2. RECENT PUBLISHED METHODS
+% =========================================================
+
+\subsection{Comparison with Recent Published Methods}
+\label{subsec:recent_methods}
+
+The reproduced experiments are complemented by a
+contextual comparison with recent bearing-fault
+diagnosis studies. The selected studies include an
+LSTM-Attention method with LASSO-based feature
+selection and an interpretable two-stage approach
+based on Random Forest and Explainable Boosting
+Machines (RF--EBM).
+
+Table~\ref{tab:recent_comparison} summarizes the
+reported F1-scores. These published values are
+included to provide research context rather than
+to claim a controlled head-to-head comparison.
+
+\begin{table}[!t]
+\centering
+\caption{Contextual comparison with recent published
+bearing-fault diagnosis methods. Published scores
+are reproduced as reported by the respective studies;
+evaluation protocols may differ.}
+\label{tab:recent_comparison}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{1.55cm}p{1.65cm}c p{2.15cm}}
+\toprule
+\textbf{Method} &
+\textbf{Reference} &
+\textbf{F1 (\%)} &
+\textbf{Evaluation context} \\
+\midrule
+LSTM-Attention
+with LASSO
+&
+Hatipo\u{g}lu
+et al.~\cite{hatipoglu2025}
+&
+98.742
+&
+Multi-domain bearing
+features with
+feature selection.
+\\
+
+RF--EBM
+&
+Zheng
+et al.~\cite{zheng2026}
+&
+97.80
+&
+Interpretable
+two-stage bearing
+diagnosis.
+\\
+
+Numerical KAN
+&
+This study
+&
+\textbf{99.63 $\pm$ 0.64}
+&
+Three-seed CWRU
+evaluation.
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Numerical KAN mean weighted F1-score of 99.63\%
+is higher than the two reported values shown in
+Table~\ref{tab:recent_comparison}. Nevertheless,
+the comparison must be interpreted carefully.
+The published studies may use different class
+definitions, sample counts, operating conditions,
+feature extraction procedures, data partitions,
+and averaging conventions. In addition, the
+Numerical KAN value is a mean across three random
+seeds, whereas the published values are reported
+as study-level results.
+
+Consequently, the table provides a contextual
+reference point rather than evidence that the
+proposed method would necessarily outperform
+those methods under an identical experimental
+protocol. A controlled comparison would require
+implementing the competing methods using the
+same CWRU samples, preprocessing, partitions,
+and evaluation metrics.
+
+% =========================================================
+% 3. THREE-SEED VARIABILITY
+% =========================================================
+
+\subsection{Three-Seed Performance and Variability}
+\label{subsec:seed_variability}
+
+Using multiple random seeds reduces the risk of
+drawing conclusions from a single favorable
+partition or initialization. The three-seed
+evaluation uses seeds 42, 123, and 2026 for the
+Numerical KAN, MLP, and 1D-CNN.
+
+For Numerical KAN, the individual weighted
+F1-scores were 100.00\%, 98.89\%, and 100.00\%.
+Their mean was 99.63\%, with a standard deviation
+of 0.64 percentage points. The MLP achieved a
+mean of 97.78\% and a standard deviation of
+1.12 percentage points. The 1D-CNN achieved
+98.15\% with a standard deviation of
+1.70 percentage points.
+
+The smaller standard deviation observed for
+Numerical KAN indicates less variation across
+the three evaluated runs. However, three seeds
+provide only a limited estimate of run-to-run
+variability. Further repetitions would be
+necessary to characterize the distribution of
+performance more precisely.
+
+The results also depend on the selected
+experimental configuration. The models use
+the same seed-specific selected feature subsets
+and corresponding evaluation partitions, which
+supports a more direct comparison between
+architectures. Nevertheless, the results should
+not be generalized to arbitrary feature sets,
+operating conditions, or unseen machines.
+
+% =========================================================
+% 4. COMPUTATIONAL COST
+% =========================================================
+
+\subsection{Computational Cost Alongside Classification
+Performance}
+\label{subsec:computational_cost}
+
+Classification performance alone is insufficient
+to determine whether a model is suitable for
+industrial fault diagnosis. Training time,
+inference latency, parameter count, memory
+consumption, and model-state size also influence
+the practicality of deployment.
+
+Table~\ref{tab:computational_cost} presents the
+measured computational cost of Numerical KAN,
+MLP, and 1D-CNN. Values are reported as
+mean $\pm$ standard deviation across three
+experimental seeds.
+
+\begin{table*}[!h]
+\centering
+\caption{Computational cost comparison across three
+random seeds. Values are mean $\pm$ standard
+deviation. Lower values indicate lower computational
+cost, except that parameter count and memory should
+be interpreted alongside predictive performance.}
+\label{tab:computational_cost}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} &
+\textbf{Numerical KAN} &
+\textbf{MLP} &
+\textbf{1D-CNN} \\
+\midrule
+Training time (s)
+& $0.796 \pm 0.034$
+& $5.806 \pm 0.091$
+& $8.257 \pm 1.810$ \\
+
+Parameters
+& $915 \pm 189$
+& $2705 \pm 74$
+& $2886 \pm 0$ \\
+
+Batch-1 latency (ms)
+& $6.901 \pm 1.538$
+& $0.192 \pm 0.062$
+& $0.443 \pm 0.017$ \\
+
+Batch-91 latency (ms)
+& $6.725 \pm 1.383$
+& $0.177 \pm 0.004$
+& $0.504 \pm 0.142$ \\
+
+Latency per sample (ms)
+& $0.0739 \pm 0.0152$
+& $0.00195 \pm 0.00005$
+& $0.00554 \pm 0.00156$ \\
+
+Peak GPU memory (MB)
+& $21.637 \pm 0.121$
+& $17.488 \pm 0.001$
+& $17.569 \pm 0.026$ \\
+
+Model-state size (MB)
+& $0.0725 \pm 0.0137$
+& $0.0135 \pm 0.0003$
+& $0.0149 \pm 0.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Numerical KAN required the shortest measured
+training time, averaging 0.796 s. The MLP
+required 5.806 s, while the 1D-CNN required
+8.257 s. Based on these measurements, the MLP
+training time was approximately 7.29 times
+that of Numerical KAN, and the 1D-CNN training
+time was approximately 10.37 times that of
+Numerical KAN.
+
+Numerical KAN also had the smallest mean
+parameter count, with approximately 915
+parameters compared with 2705 for the MLP
+and 2886 for the 1D-CNN. This indicates that
+the evaluated KAN architecture achieved a
+compact parameter representation for the
+selected input features.
+
+The inference measurements show a different
+pattern. Numerical KAN had a mean batch-one
+latency of 6.901 ms, compared with 0.192 ms
+for the MLP and 0.443 ms for the 1D-CNN.
+Thus, its measured batch-one latency was
+approximately 35.9 times that of the MLP
+and 15.6 times that of the 1D-CNN.
+
+Numerical KAN also used more peak GPU memory
+and had a larger model-state size than either
+baseline in the measured configuration. Its
+mean peak GPU memory was 21.637 MB, compared
+with 17.488 MB for the MLP and 17.569 MB for
+the 1D-CNN. Its mean model-state size was
+0.0725 MB, compared with 0.0135 MB and
+0.0149 MB, respectively.
+
+\begin{figure}[!th]
+    \centering
+    \includegraphics[width=\columnwidth]
+    {computational_cost_comparison.png}
+    \caption{Computational cost comparison of
+    Numerical KAN, MLP, and 1D-CNN: training
+    time and batch-one inference latency.
+    Error bars represent standard deviation
+    across three random seeds.}
+    \label{fig:computational_cost}
+\end{figure}
+
+Figure~\ref{fig:computational_cost} illustrates
+the training--inference trade-off. Numerical
+KAN trains more quickly in the measured setup,
+but its single-sample inference is slower than
+the two reproduced baselines. These findings
+suggest that architecture selection should
+depend on the intended deployment environment.
+A model selected solely on training time or
+classification performance may not be the
+best choice for latency-constrained monitoring.
+
+The reported training time refers to the
+measured final-model training runs and should
+not be interpreted as the total time required
+for feature selection, hyperparameter search,
+or the complete experimental pipeline. 
+
+% =========================================================
+% 5. NOISE ROBUSTNESS
+% =========================================================
+
+\subsection{Noise-Robustness Evaluation}
+\label{subsec:noise_robustness}
+
+A separate experiment investigated the effect
+of feature-level noise on KAN classification
+performance. Three training strategies were
+compared: baseline KAN, Robust KAN trained
+with noise levels from 0 to 20 dB, and Robust
+KAN trained with noise levels from 5 to 20 dB.
+
+The test conditions included 0, 5, 10, and
+20 dB SNR, together with a clean condition.
+Weighted F1-score was used to compare the
+strategies under each condition.
+
+\begin{table}[!th]
+\centering
+\caption{Weighted F1-score (\%) under different
+test noise conditions.}
+\label{tab:noise_results}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Strategy}
+& \textbf{0 dB}
+& \textbf{5 dB}
+& \textbf{10 dB}
+& \textbf{20 dB}
+& \textbf{Clean} \\
+\midrule
+Baseline KAN
+& 70.41 & 88.99 & 97.89 & 99.67 & 100.00 \\
+
+Robust KAN (0--20 dB)
+& \textbf{80.05} & \textbf{94.56}
+& 98.00 & 98.78 & 98.89 \\
+
+Robust KAN (5--20 dB)
+& 76.41 & 93.52
+& \textbf{98.26} & 99.19 & 99.63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 0 dB, Robust KAN trained over the
+0--20 dB range achieved a weighted F1-score
+of 80.05\%, compared with 70.41\% for the
+baseline. This corresponds to an improvement
+of 9.64 percentage points. At 5 dB, the
+same robust strategy achieved 94.56\%,
+compared with 88.99\% for the baseline,
+an improvement of 5.57 percentage points.
+
+At 10 dB, the two robust strategies achieved
+98.00\% and 98.26\%, respectively, while
+the baseline achieved 97.89\%. At 20 dB,
+the baseline reached 99.67\%, exceeding the
+0--20 dB robust strategy at 98.78\% and the
+5--20 dB strategy at 99.19\%. Under clean
+conditions, the baseline achieved 100.00\%,
+while the two robust strategies achieved
+98.89\% and 99.63\%.
+
+\begin{figure}
+        \centering
+        \includegraphics[width=0.8\linewidth]{figures/F1_vs_SNR_Noise_Robust_KAN.png}
+        \caption{Weighted F1-score of baseline and
+    noise-robust KAN strategies across test
+    SNR conditions. Shaded regions represent
+    the standard-deviation values used in
+    the supplied plotting data.}
+        \label{fig:noise_robustness}
+    \end{figure}
+     
+Figure~\ref{fig:noise_robustness} shows that
+noise-aware training is most beneficial under
+the more severe noise conditions. The
+0--20 dB strategy produces the largest
+improvement at 0 and 5 dB, while the baseline
+retains the strongest performance at 20 dB
+and under clean evaluation.
+
+This result illustrates a trade-off between
+robustness under substantial feature noise
+and performance on clean inputs. Noise
+augmentation should therefore be selected
+according to the expected operating noise
+conditions rather than assumed to improve
+all test conditions equally.
+
+The noise experiment is separate from the
+primary three-seed comparison and uses its
+own evaluation protocol. Noise is added to
+standardized feature representations; thus,
+these findings demonstrate robustness to
+the evaluated feature perturbations rather
+than directly establishing robustness to
+physical sensor noise in an industrial
+installation.
+
+% =========================================================
+% 6. ANALYSIS
+% =========================================================
+
+\section{Analysis}
+\label{sec:analysis}
+
+This section examines the factors that help
+explain the observed performance. The analysis
+considers feature-selection efficiency,
+hyperparameter choices, and error patterns
+in the primary three-seed experiment.
+
+\subsection{Feature-Selection Pareto Analysis}
+\label{subsec:pareto_analysis}
+
+Feature selection is important in bearing-fault
+diagnosis because a compact input representation
+can reduce model complexity and simplify
+deployment. Figure~\ref{fig:pareto} shows
+the Pareto relationship between the number
+of selected features and validation weighted
+F1-score for four CWRU tasks: Binary, Inner
+Race (IR), Bearing, and Outer Race at
+3 o'clock (OR@3).
+
+\begin{figure}
+        \centering
+        \includegraphics[width=1\linewidth]{figures/CWRU_feature_selection_pareto.png}
+        \caption{Feature-selection Pareto results
+    showing validation weighted F1-score
+    against the number of selected features
+    for four CWRU tasks.}
+        \label{fig:pareto}
+    \end{figure}
+
+For the Binary task, validation weighted
+F1-score increases from 0.0\% with zero
+selected features to 89.2\% with one feature,
+reaching 100.0\% with two features. For
+the IR task, one selected feature is
+reported to achieve 100.0\% validation
+weighted F1-score. For the Bearing task,
+the reported validation score increases
+from 64.2\% with one feature to 95.5\%
+with two features and reaches 100.0\%
+with three features. For OR@3, the
+validation score progresses from 88.2\%
+with one feature to 94.2\% with three
+and four features, reaching 100.0\%
+with five features.
+
+These results indicate that the evaluated
+tasks can be represented by relatively
+small feature subsets on their validation
+partitions. A compact input representation
+can reduce the number of connections
+required by a KAN and may help explain
+its comparatively small parameter count.
+
+However, a perfect validation score does
+not guarantee perfect performance on
+unseen test data. Feature selection and
+hyperparameter optimization must therefore
+be separated from final test evaluation.
+The Pareto scores in Figure~\ref{fig:pareto}
+are validation results and should not be
+interpreted as test-set performance.
+
+\subsection{Hyperparameter Selection and
+Sensitivity}
+\label{subsec:hyperparameter_analysis}
+
+The KAN experiments used a structured
+search over spline-grid configurations.
+The feature-selection stage evaluated
+400 threshold and regularization
+combinations per seed. The model-selection
+stage considered eight grid sizes and
+21 grid-epsilon values, corresponding
+to 168 candidate configurations per seed.
+
+The selected configurations for the
+three primary seeds are summarized in
+Table~\ref{tab:hyperparameters}.
+
+\begin{table}[!t]
+\centering
+\caption{Selected Numerical KAN configurations
+for the three-seed CWRU experiment.}
+\label{tab:hyperparameters}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Seed}
+& \textbf{Grid size}
+& \textbf{Grid epsilon}
+& \textbf{Features} \\
+\midrule
+42   & 8  & 0.15 & 5 \\
+123  & 15 & 0.40 & 5 \\
+2026 & 10 & 0.60 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selected grid sizes differ across
+the three seeds, indicating that the
+best-performing configuration was not
+identical for every selected feature
+subset and data partition. The grid
+epsilon values also varied, suggesting
+that the distribution of the input
+features influences the preferred
+grid initialization or adaptation.
+
+Across the three seeds, 504 model-selection
+configurations were attempted. Of these,
+445 completed successfully, while 59
+failed because some configurations
+produced invalid values during evaluation.
+Failed configurations were excluded from
+the selection process rather than being
+assigned zero performance.
+
+From a numerical standpoint, the 59 failed
+configurations reflect a practical
+sensitivity of spline-based parameterizations
+during aggressive grid adaptation. When a
+large grid size is paired with an extreme
+grid-epsilon value on a small, tightly
+clustered feature partition, adjacent knot
+intervals can collapse or become poorly
+conditioned during optimization. This can
+lead to exploding gradients or undefined
+intermediate spline coefficients, causing
+training to terminate with invalid numerical
+values. Recording and excluding these failed
+runs explicitly ensures transparency during
+reproduction and prevents arbitrary
+imputation from distorting the search landscape.
+Furthermore, the fact that 445 out of 504
+candidates (88.3\%) converged cleanly indicates
+that the broader hyperparameter space remains
+stable once extreme grid-resolution settings
+are avoided.
+
+The selected configurations should be
+understood as the outcomes of the specified
+search procedure, not as evidence that
+one grid size or epsilon value is
+universally optimal. A broader sensitivity
+study would require changing one
+hyperparameter at a time while keeping
+the data partition, initialization policy,
+and other training settings controlled.
+
+\subsection{Error Analysis and Generalization}
+\label{subsec:error_analysis}
+
+The primary three-seed Numerical KAN
+evaluation achieved weighted F1-scores
+of 100.00\%, 98.89\%, and 100.00\%.
+The seed-123 result was therefore the
+only one of the three runs that did not
+achieve a perfect weighted F1-score.
+
+Inspection of the seed-123 numerical
+KAN predictions identified one
+misclassified test instance: a sample
+from Class 5 was predicted as Class 3.
+The test support for Class 5 was
+11 samples, so this error corresponds
+to one missed sample in that class,
+yielding a Class-5 recall of 90.91\%
+(10/11) while all other classes retained
+perfect recall in that run.
+
+In bearing-fault diagnosis, misclassifications
+between distinct fault categories frequently
+occur when two operating states produce
+overlapping summary statistics in the
+selected feature subspace. Although the
+five-feature subset selected for seed 123
+was sufficient to separate 98.89\% of the
+weighted test distribution, a single
+borderline instance from Class 5 fell on
+the Class-3 side of the learned spline
+decision boundary. In contrast, seed 2026
+selected seven features and achieved 100.00\%
+weighted F1-score, illustrating how subtle
+differences in feature-subset cardinality
+and random partitioning can govern whether
+edge-case fault signatures remain linearly
+or smoothly separable.
+
+This error illustrates why aggregate
+metrics should be supplemented with
+class-level inspection. Weighted
+F1-score accounts for class support,
+but it does not by itself identify
+which class pairs are difficult to
+distinguish. The observed Class-5-to-
+Class-3 error suggests that the
+corresponding feature representation
+did not fully separate that particular
+test instance from Class 3.
+
+The small number of errors is encouraging,
+but the limited test-set size also
+restricts the strength of the conclusion.
+A single misclassification can produce
+a noticeable change in class-level
+recall when a class contains relatively
+few test examples. Larger independent
+test collections and additional
+operating conditions are required
+to determine whether this error pattern
+persists.
+
+% =========================================================
+% 7. DISCUSSION
+% =========================================================
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Interpretation of the Main Findings}
+\label{subsec:interpretation}
+
+The primary result is that Numerical KAN
+achieved the highest mean weighted
+F1-score among the three reproduced
+architectures. Its mean of 99.63\%
+was higher than the MLP mean of
+97.78\% and the 1D-CNN mean of
+98.15\%. It also exhibited the
+smallest standard deviation across
+the three evaluated seeds.
+
+One possible explanation is the
+compatibility between the KAN
+architecture and the compact,
+engineered feature representation
+used in this experiment. KANs
+place learnable univariate functions
+on network edges, allowing nonlinear
+relationships to be represented
+through learned function compositions.
+This provides a different parameterization
+from conventional dense layers and
+convolutional filters.
+
+The Pareto analysis supports the
+importance of feature selection:
+the validation experiments identify
+small feature subsets that achieve
+high validation F1-scores. When
+the input representation is compact,
+the KAN architecture can operate
+with a relatively small parameter
+count. The measured mean of
+915 parameters was lower than
+the corresponding counts for the
+MLP and 1D-CNN.
+
+Nevertheless, the computational
+results show that fewer parameters
+do not automatically imply lower
+inference latency. Numerical KAN
+had substantially higher batch-one
+latency than either baseline. The
+measured execution time depends
+not only on parameter count but
+also on the implementation and
+the operations required to evaluate
+the learned spline functions.
+
+The results therefore demonstrate
+a distinction between model compactness,
+training efficiency, and inference
+efficiency. Numerical KAN performed
+well in terms of predictive accuracy,
+parameter count, and measured
+training time, whereas the MLP and
+1D-CNN were more efficient for
+single-sample inference in the
+tested software environment.
+
+\subsection{Interpretation of Noise Robustness}
+\label{subsec:noise_discussion}
+
+The noise experiment shows that
+robust training can improve performance
+when test features are strongly
+perturbed. The largest improvement
+was observed at 0 dB, where the
+0--20 dB robust strategy exceeded
+the baseline by 9.64 percentage
+points. A further improvement of
+5.57 percentage points was observed
+at 5 dB.
+
+The improvement became smaller
+as the test SNR increased. At
+10 dB, the two strategies achieved
+similar scores, and at 20 dB the
+baseline outperformed the 0--20 dB
+robust model. The baseline also
+achieved the highest clean-condition
+score.
+
+This pattern is consistent with
+a trade-off in which training on
+perturbed features improves
+tolerance to noisy inputs but
+may slightly reduce performance
+when the test inputs are clean
+or contain relatively little noise.
+The appropriate training strategy
+therefore depends on the expected
+noise distribution at deployment.
+
+The results should not be interpreted
+as a complete demonstration of
+industrial noise robustness. The
+experiment perturbs standardized
+features, whereas real sensor noise
+can interact with signal acquisition,
+operating speed, load, mounting,
+and feature extraction. Evaluation
+using raw vibration signals and
+realistic sensor disturbances would
+provide a stronger test of practical
+robustness.
+
+\subsection{Comparison with Existing Literature}
+\label{subsec:literature_discussion}
+
+KANs were introduced as a neural
+architecture motivated by the
+Kolmogorov--Arnold representation
+of multivariate functions
+\cite{liu2024kan}. Their use in
+fault diagnosis has attracted
+interest because the learned
+edge functions can provide an
+alternative to conventional
+black-box neural-network
+parameterizations.
+
+The original KAN-based fault
+diagnosis study provides a
+relevant point of comparison
+for the use of KANs in rotating
+machinery \cite{rigas2025explainable}.
+The present evaluation extends
+this line of investigation by
+reporting a three-seed comparison
+against reproduced MLP and
+1D-CNN baselines, as well as
+measurements of training time,
+inference latency, parameter
+count, and memory use.
+
+The contextual comparison with
+the LSTM-Attention and RF--EBM
+studies provides additional
+evidence of the range of
+reported performance in
+bearing-fault diagnosis
+\cite{hatipoglu2025,zheng2026}.
+Architecturally, these recent
+methods illustrate distinct
+design philosophies. The
+LSTM-Attention framework
+\cite{hatipoglu2025} relies on
+LASSO-based feature selection
+coupled with recurrent temporal
+modeling and attention weighting
+to capture sequential patterns
+across multi-domain features,
+achieving 98.742\% F1-score.
+By contrast, the two-stage RF--EBM
+approach \cite{zheng2026}
+prioritizes post-hoc and intrinsic
+interpretability through tree-based
+ensembles and generalized additive
+models, reporting 97.80\% F1-score.
+The proposed Numerical KAN offers
+an intermediate path: it learns
+smooth, edge-level univariate
+nonlinearities directly on compact
+feature subsets without requiring
+recurrent state tracking, reaching
+$99.63\% \pm 0.64\text{ pp}$
+mean weighted F1-score with
+fewer than 1,000 parameters.
+Nevertheless, differences in
+experimental design—including
+data-partitioning schemes, fault
+class definitions, and whether
+reported scores represent single
+runs or multi-seed averages—prevent
+a direct ranking of these published
+methods against the present
+implementation. A fair head-to-head
+study would require reproducing
+the competing methods under
+identical data partitions,
+preprocessing, feature sets,
+and evaluation metrics.
+
+\subsection{Contribution to the Body of Knowledge}
+\label{subsec:contribution}
+
+This study contributes an empirical
+evaluation of KAN-based bearing-fault
+classification through three
+complementary findings.
+
+First, the three-seed experiment
+shows that Numerical KAN can
+achieve a high mean weighted
+F1-score on the selected CWRU
+classification configuration.
+Its mean of 99.63\% exceeded
+the reproduced MLP and 1D-CNN
+means under the same experimental
+comparison, while exhibiting
+lower observed run-to-run
+variation.
+
+Second, the computational
+measurements reveal a
+training--inference trade-off.
+Numerical KAN required fewer
+parameters and less measured
+final-model training time than
+the two baselines, but its
+batch-one inference latency
+was higher. This demonstrates
+that model selection for
+fault diagnosis should consider
+deployment latency and memory
+alongside predictive performance.
+
+Third, the separate noise
+experiment quantifies the
+effect of noise-aware training
+on standardized feature
+representations. The 0--20 dB
+strategy improved weighted
+F1-score under the most
+severe evaluated noise
+conditions, while the baseline
+retained better performance
+under clean evaluation.
+This establishes that the
+benefit of noise augmentation
+depends on the test noise
+condition rather than being
+uniform across all inputs.
+
+Together, these findings provide
+a more complete assessment of
+KAN-based fault diagnosis than
+classification accuracy alone.
+They connect predictive
+performance with model size,
+runtime behavior, feature
+selection, and robustness
+under controlled perturbations.
+
+\subsection{Limitations}
+\label{subsec:limitations}
+
+Several limitations should be
+considered when interpreting
+the results.
+
+First, the primary comparison
+uses three random seeds. This
+provides an initial estimate
+of repeatability but is not
+sufficient to establish
+statistical significance or
+fully characterize performance
+variation. Additional seeds
+and independent test partitions
+would strengthen the analysis.
+
+Second, the primary evaluation
+uses the CWRU bearing dataset,
+which represents a controlled
+laboratory environment. The
+results do not establish
+generalization to unseen
+machines, different bearing
+types, variable-speed
+transients, or changing
+industrial operating loads.
+
+Third, the feature-selection
+Pareto results are validation
+measurements. High validation
+scores do not guarantee
+equivalent performance on
+independent test data. The
+selection procedure must
+remain isolated from final
+test evaluation to avoid
+optimistic estimates.
+
+Fourth, the measured inference
+latency depends on the
+software and hardware
+environment. The reported
+Numerical KAN latency is
+not a universal property
+of the architecture and
+may change with compilation,
+batch size, implementation,
+and hardware acceleration.
+
+Fifth, the noise-robustness
+experiment evaluates
+perturbations applied to
+standardized features.
+It does not fully reproduce
+the behavior of physical
+sensor noise or all sources
+of industrial signal
+degradation.
+
+Finally, the published-method
+comparison is contextual.
+The cited studies may use
+different datasets,
+classification tasks,
+preprocessing procedures,
+and evaluation protocols.
+Their reported scores
+should not be treated as
+directly comparable
+head-to-head results.
+
+\subsection{Practical Implications}
+\label{subsec:practical_implications}
+
+The findings suggest that
+Numerical KAN is a promising
+candidate for applications
+where high classification
+performance, compact
+parameterization, and
+rapid final-model training
+are important. Its measured
+parameter count and training
+time make it attractive
+for experimentation and
+model-development workflows
+based on engineered
+vibration features.
+
+In a real predictive-maintenance
+deployment, these trade-offs
+guide distinct architectural
+choices depending on system
+constraints. On a centralized
+factory server or plant-level
+diagnostic workstation that
+retrains models periodically
+as new labeled fault records
+arrive, Numerical KAN's 0.796 s
+training time and 99.63\% mean
+weighted F1-score make it a
+strong default choice, because
+a 6.90 ms inference time easily
+satisfies non-critical monitoring
+intervals. Conversely, on an
+embedded edge microcontroller
+or high-frequency sensor node
+operating under strict millisecond
+deadlines and tight memory budgets,
+the MLP (0.192 ms latency,
+0.0135 MB state size) or 1D-CNN
+(0.443 ms latency, 0.0149 MB
+state size) remains better suited
+for continuous single-sample
+streaming inference.
+
+Noise-aware training may
+be useful when the expected
+input features are exposed
+to substantial noise.
+However, the clean-condition
+results show that the
+noise range used during
+training should be selected
+with the anticipated
+deployment environment
+in mind. For example, machinery
+operating in high-vibration,
+electrically noisy industrial
+floors would benefit from the
+0--20 dB Robust KAN strategy
+(80.05\% F1 at 0 dB vs.\ 70.41\%
+for the baseline), whereas
+precision equipment monitored
+under well-isolated, low-noise
+conditions is better served by
+the clean-trained model or the
+milder 5--20 dB noise schedule.
+
+In practical predictive
+maintenance systems, these
+results support a validation
+process that evaluates
+classification quality,
+class-specific errors,
+runtime, memory, and
+robustness under realistic
+operating conditions before
+a model is deployed.
+
+
+\FloatBarrier
