@@ -10,16 +10,29 @@
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{multirow}
-\usepackage{url}
 \usepackage{textcomp}
 \usepackage{stfloats}
 \usepackage{placeins}
 \usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{microtype}
+\usepackage{xurl}
+%   % <-- add this line here
+%\usepackage[draft]{graphicx}
+% =========================================================
+% TEXT FORMATTING AND LINE BREAKING
+% =========================================================
+\emergencystretch=2em
+\Urlmuskip=0mu plus 2mu
+\lefthyphenmin=2
+\righthyphenmin=2
 
-% All figures are stored in this directory.
-\graphicspath{{figures/}}
+% IMPORTANT:
+% Do not add \graphicspath here because your figure
+% commands already use the figures/ directory.
 
-% Float placement
+% =========================================================
+% FLOAT SETTINGS
+% =========================================================
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
@@ -28,6 +41,9 @@
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.80}
 
+% =========================================================
+% DOCUMENT
+% =========================================================
 \begin{document}
 
 \title{Noise-Robust Fault Diagnosis in Rotating Machinery
@@ -43,15 +59,25 @@ Technology (NUST), Islamabad, Pakistan.}}
 
 \maketitle
 
-% =========================================================
 % RESULTS, ANALYSIS, AND DISCUSSION
-% =========================================================
 \input{results_discussion}
 
-% =========================================================
 % REFERENCES
-% =========================================================
-\bibliographystyle{IEEEtran}
-\bibliography{references}
+%\bibliographystyle{IEEEtran}
+%\bibliography{references}
+\begin{thebibliography}{4}
 
+\bibitem{liu2024kan}
+Z.~Liu \emph{et~al.}, ``{KAN}: Kolmogorov-Arnold networks,'' \emph{arXiv preprint arXiv:2404.19756}, 2024, doi: 10.48550/arXiv.2404.19756.
+
+\bibitem{rigas2025explainable}
+G.~Rigas \emph{et~al.}, ``Explainable fault classification and severity diagnosis in rotating machinery using KANs,'' \emph{Entropy}, vol.~27, no.~4, p.~403, 2025, doi: 10.3390/e27040403.
+
+\bibitem{hatipoglu2025}
+A.~Hatipo\u{g}lu, M.~S{\"u}p{\"u}rt{\"u}l{\"u}, and E.~Y{\i}lmaz, ``Enhanced fault classification in bearings: A multi-domain feature extraction approach with LSTM-Attention and LASSO,'' \emph{Arab. J. Sci. Eng.}, vol.~50, no.~14, pp.~10795--10812, 2025, doi: 10.1007/s13369-024-09842-5.
+
+\bibitem{zheng2026}
+S.~Zheng, D.~Li, M.~Xiong, M.~Yang, and F.~Lin, ``A two-stage interpretable fault diagnosis approach for bearings based on EBM,'' \emph{Sensors}, vol.~26, no.~12, p.~3679, 2026, doi: 10.3390/s26123679.
+
+\end{thebibliography}
 \end{document}
